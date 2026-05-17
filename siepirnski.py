@@ -3,7 +3,7 @@ import pygame
 
 screen = pygame.display.set_mode((726, 700))
 
-max_r =31
+max_r =33
 p = [[0 for _ in range(max_r)] for _ in range(max_r)]
 
 r = 1
@@ -32,24 +32,24 @@ cur_h = 0
 
 t = 0
 
-while True:
-    if t < 1.0:
-        t = t + 0.002
-    else:
-        t =1.0  
+#while True:
+if t < 1.0:
+    t = t + 0.002
+else:
+    t =1.0  
 
-    cur_h = h * t
+cur_h = h * t
 
-    for r in range(max_r):
-         for c in range(r): 
-            if p[r][c] == 1:
-                x = sx +(c - r/2.0) * spx
-                final_y = sy + r * spy
-                base_y = final_y + h
-                cur_y = base_y - cur_h
-                pygame.draw.line(screen, (0, 255, 0), (x-w, cur_y), (x, base_y))
-                pygame.draw.line(screen, (255, 0, 0), (x, cur_y), (x+w, base_y))
-                pygame.draw.ellipse(screen, (0, 0, 255), (x, cur_y, w, w*0.4))
+for r in range(max_r):
+    for c in range(r): 
+        if p[r][c] == 1:
+            x = sx +(c - r/2.0) * spx
+            final_y = sy + r * spy
+            base_y = final_y + h
+            cur_y = base_y - cur_h
+            pygame.draw.line(screen, (0, 255, 0), (x-w, cur_y), (x, base_y),2)
+            pygame.draw.line(screen, (255, 0, 0), (x, cur_y), (x+w, base_y),2)
+            pygame.draw.ellipse(screen, (0, 0, 255), (x, cur_y, w, w*0.4),2)
        
-    pygame.display.flip()
-    pygame.time.delay(100)
+pygame.display.flip()
+pygame.time.delay(30000)
