@@ -2,6 +2,7 @@
 import pygame
 
 screen = pygame.display.set_mode((726, 700))
+pygame.display.set_caption("Sierpinski Triangle")
 
 max_r =33
 p = [[0 for _ in range(max_r)] for _ in range(max_r)]
@@ -32,7 +33,6 @@ cur_h = 0
 
 t = 0
 
-#while True:
 if t < 1.0:
     t = t + 0.002
 else:
